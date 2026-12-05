@@ -1,0 +1,539 @@
+/* ==========================================
+   GLOBAL DASHBOARD
+========================================== */
+
+.dashboard {
+  width: min(1440px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Header */
+.dashboard > header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard h1 {
+  font-size: 30px;
+  margin: 0;
+  color: var(--text-h);
+}
+
+.dashboard h2 {
+  font-size: 21px;
+  margin: 0;
+  color: var(--text-h);
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.stat-description {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* ==========================================
+   DASHBOARD MAIN GRID
+========================================== */
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.main-content {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================
+   SEARCH AND FILTER BAR
+========================================== */
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) 1fr 1fr;
+  gap: 16px;
+
+  padding: 20px;
+
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+
+  color: var(--text-h);
+  background: var(--surface-muted, var(--bg, #ffffff));
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+/* ==========================================
+   REPORT INCIDENT FORM
+========================================== */
+
+.incident-form-section {
+  padding: 24px;
+
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.incident-form-section h2 {
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.incident-form-section form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Description occupies the full row. */
+.form-group:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 12px;
+
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-h);
+
+  background: var(--surface-muted, var(--bg, #ffffff));
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Create button */
+.incident-form-section button {
+  justify-self: start;
+
+  padding: 11px 20px;
+
+  color: #ffffff;
+  background: var(--accent);
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.incident-form-section button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.incident-form-section button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   INCIDENT LIST
+========================================== */
+
+.incident-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Supports both the old and corrected class name. */
+.incident-card,
+.include-card {
+  min-width: 0;
+  padding: 22px;
+
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.incident-card h3,
+.include-card h3 {
+  font-size: 17px;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.incident-card > p,
+.include-card > p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.incident-card strong,
+.include-card strong {
+  color: var(--text-h);
+}
+
+.incident-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================
+   ACTIVITY HISTORY
+========================================== */
+
+.activity-feed {
+  min-width: 0;
+}
+
+.activity-feed h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: var(--text-h);
+}
+
+.activity-feed ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-feed li {
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-border);
+}
+
+.activity-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.activity-entry strong {
+  color: var(--text-h);
+}
+
+.activity-entry time {
+  color: var(--text);
+  font-size: 11px;
+}
+
+/* ==========================================
+   ACTIVITY SIDEBAR
+========================================== */
+
+.sidebar {
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==========================================
+   ERROR MESSAGES
+========================================== */
+
+[role="alert"] {
+  padding: 12px 16px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1000px) {
+  .dashboard-content {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 760px) {
+  .dashboard {
+    width: calc(100% - 32px);
+    padding: 20px 0 32px;
+    gap: 20px;
+  }
+
+  .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .incident-form-section form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group:nth-child(2) {
+    grid-column: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card,
+  .incident-card,
+  .include-card,
+  .incident-form-section {
+    padding: 16px;
+  }
+
+  .dashboard h1 {
+    font-size: 25px;
+  }
+}
+
+/* =====================================
+   PRIORITY BADGES
+===================================== */
+
+.priority-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  padding: 5px 11px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Critical = Red */
+.priority-critical {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* High = Orange */
+.priority-high {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+/* Medium = Yellow */
+.priority-medium {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+/* Low = Gray */
+.priority-low {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+/* Open = Blue */
+.status-open {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+/* In Progress = Purple */
+.status-in_progress {
+  color: #7e22ce;
+  background: #f3e8ff;
+}
+
+/* Resolved = Green */
+.status-resolved {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+/* Unknown values */
+.priority-unknown,
+.status-unknown {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.connection-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.connection-indicator.connected {
+  background-color: #16a34a;
+}
+
+.connection-indicator.disconnected {
+  background-color: #dc2626;
+}
